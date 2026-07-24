@@ -1,9 +1,7 @@
-Digital Heroes SDE Assignment Submission — Task A (Page Pulse)
-
 - **Task**: TASK A — Production-grade Page Pulse (URL Audit Service)
 - **Tech Stack**: Python 3.12, FastAPI, Pydantic v2, HTTPX, Pytest, Docker, GitHub Actions CI
 - **Public GitHub Repository**: https://github.com/RashmiKumari13/Software-task
-- **Live Deployed Service URL**: `https://page-pulse-service.onrender.com` *(Generated upon clicking 'Deploy' on Render)*
+- **Live Deployed Service URL**: https://29fd0e7d3afd31.lhr.life
 
 Features & Architecture:
 - Python 3.12 + FastAPI + Pydantic v2 + HTTPX async audit engine.
