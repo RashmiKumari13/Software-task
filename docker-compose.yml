@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  page-pulse:
+    build: .
+    container_name: page_pulse_service
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Page Pulse
+      - APP_ENV=production
+      - DEBUG=false
+      - PORT=8000
+      - HOST=0.0.0.0
+      - CACHE_TTL_SECONDS=300
+      - RATE_LIMIT_WINDOW_SECONDS=60
+      - RATE_LIMIT_MAX_REQUESTS=30
+      - REQUEST_TIMEOUT_SECONDS=8.0
+      - MAX_CONCURRENT_AUDITS=10
+      - ALLOW_PRIVATE_IPS=false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Pulse — Production-Grade URL Audit Service</title>
+  <meta name="description" content="Production-grade URL audit engine delivering security header analysis, SEO health, SSL status, latency metrics, and instant performance scoring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="pulse-icon">⚡</div>
+        <span class="brand-title">Page<span class="highlight">Pulse</span></span>
+        <span class="badge-prod">Production API</span>
+      </div>
+      <div class="nav-links">
+        <a href="/docs" target="_blank" class="nav-link">OpenAPI Docs</a>
+        <a href="/api/v1/health" target="_blank" class="nav-link">Service Health</a>
+      </div>
+    </header>
+
+    <!-- Hero / Audit Form Section -->
+    <main class="hero-section">
+      <h1 class="hero-title">Production-Grade <span class="text-gradient">URL Audit Engine</span></h1>
+      <p class="hero-subtitle">Instant security, SEO, latency, and SSL verification with intelligent caching and SSRF protection.</p>
+
+      <form id="auditForm" class="audit-form">
+        <div class="input-group">
+          <span class="url-icon">🌐</span>
+          <input type="text" id="urlInput" placeholder="Enter target URL (e.g., https://example.com)" required autocomplete="off">
+          <button type="submit" id="auditBtn" class="btn-submit">
+            <span class="btn-text">Run Audit</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </div>
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="forceRefresh">
+            <span>Force Refresh (Bypass Cache)</span>
+          </label>
+          <div class="preset-links">
+            <span>Try preset:</span>
+            <button type="button" class="preset-btn" data-url="https://example.com">example.com</button>
+            <button type="button" class="preset-btn" data-url="https://github.com">github.com</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Error Alert -->
+      <div id="errorBox" class="error-box hidden">
+        <div class="error-icon">⚠️</div>
+        <div class="error-content">
+          <h4 id="errorTitle">Audit Error</h4>
+          <p id="errorMessage"></p>
+          <div class="error-meta">
+            <span id="errorReqId"></span>
+            <span id="errorTime"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Container -->
+      <div id="resultsContainer" class="results-container hidden">
+        <!-- Summary Banner -->
+        <div class="summary-card glass-panel">
+          <div class="score-column">
+            <div class="gauge-wrapper">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                <circle id="gaugeFill" class="gauge-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314" />
+              </svg>
+              <div class="score-display">
+                <span id="scoreValue">0</span>
+                <span class="score-label">PULSE SCORE</span>
+              </div>
+            </div>
+            <div class="grade-badge" id="gradeBadge">A+</div>
+          </div>
+
+          <div class="details-column">
+            <div class="target-url-header">
+              <h2 id="auditedUrlTitle">https://example.com</h2>
+              <div class="meta-badges">
+                <span id="cacheBadge" class="badge badge-cache">MISS</span>
+                <span id="statusBadge" class="badge badge-status">200 OK</span>
+                <span id="timeBadge" class="badge badge-time">142ms</span>
+              </div>
+            </div>
+
+            <div class="quick-stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Security Headers</span>
+                <span id="statSecurity" class="stat-value">0%</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">SEO Health</span>
+                <span id="statSEO" class="stat-value">0%</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">SSL Validity</span>
+                <span id="statSSL" class="stat-value">Valid</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Response Size</span>
+                <span id="statSize" class="stat-value">0 KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Grid -->
+        <div class="breakdown-grid">
+          <!-- Security Headers Card -->
+          <div class="card glass-panel">
+            <div class="card-header">
+              <h3>🛡️ Security Headers</h3>
+              <span id="secScoreVal" class="card-score">0 / 100</span>
+            </div>
+            <ul id="securityList" class="checklist"></ul>
+          </div>
+
+          <!-- SEO Health Card -->
+          <div class="card glass-panel">
+            <div class="card-header">
+              <h3>🔍 SEO & Meta Analysis</h3>
+              <span id="seoScoreVal" class="card-score">0 / 100</span>
+            </div>
+            <div id="seoDetails" class="details-list"></div>
+          </div>
+
+          <!-- SSL Certificate Card -->
+          <div class="card glass-panel">
+            <div class="card-header">
+              <h3>🔒 SSL & Certificate</h3>
+              <span id="sslStatusVal" class="card-score">HTTPS</span>
+            </div>
+            <div id="sslDetails" class="details-list"></div>
+          </div>
+
+          <!-- Performance & Latency Card -->
+          <div class="card glass-panel">
+            <div class="card-header">
+              <h3>🚀 Performance & Network</h3>
+              <span id="latencyVal" class="card-score">0ms</span>
+            </div>
+            <div id="perfDetails" class="details-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer with Required Digital Heroes Credit Link -->
+    <footer class="footer">
+      <p>
+        Built for <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="credit-link">Digital Heroes Training Task</a> • Production Page Pulse API v1.0.0
+      </p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
